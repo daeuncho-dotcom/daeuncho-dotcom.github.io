@@ -1755,7 +1755,7 @@ function snapBody(b){
   return `<ul class="vcrit auto" style="--c:${c}">${b.items.map(([h,ls])=>`<li><b>${E(h)}</b>${ls.map(x=>Array.isArray(x)?`<div class="vrow"><em>${E(x[0])}</em>${E(x[1])}</div>`:`<div class="vline">${E(x)}</div>`).join('')}</li>`).join('')}</ul>`;
 }
 function snapViz(p){const s=p.snap,c=s.change;
-  const bars=c?(()=>{const mx=Math.max(...c.rows.map(r=>r[2]))||1;return `<div class="sncard"><h4>${E(c.h)}</h4>${c.rows.map(([l,v,n],i)=>`<div class="snbar"><div class="snbarhd"><span>${E(l)}</span><b>${E(v)}</b></div><div class="track"><i style="width:${(n/mx*100).toFixed(1)}%;background:${i===c.rows.length-1?'#921c32':'#d9b6be'}"></i></div></div>`).join('')}<p class="vnote">${E(c.note)}</p>${c.foot?`<p class="snfoot">${E(c.foot)}</p>`:''}</div>`;})():'';
+  const bars=c?(()=>{const mx=Math.max(...c.rows.map(r=>r[2]))||1;return `<div class="sncard"><h4>${E(c.h)}</h4>${c.rows.map(([l,v,n],i)=>`<div class="snbar"><div class="snbarhd"><span>${E(l)}</span><b>${E(v)}</b></div><div class="track"><i style="width:${Math.max(n/mx*100,1.2).toFixed(1)}%;background:${i===c.rows.length-1?'#921c32':'#d9b6be'}"></i></div></div>`).join('')}<p class="vnote">${E(c.note)}</p>${c.foot?`<p class="snfoot">${E(c.foot)}</p>`:''}</div>`;})():'';
   return `<div class="viz"><span class="overline">${E(s.overline)}</span><h3 class="viztitle">숫자로 보는 성과</h3>
     ${bars}
     <h4 class="snsec">주요 성과 지표</h4>
